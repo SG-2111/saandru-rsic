@@ -1,0 +1,38 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated uploads and frames
+uploads/*
+!uploads/.gitkeep
+frames/*
+!frames/.gitkeep
+
+# Model weights
+*.pt
+*.onnx
+*.engine
+
+# Generated outputs
+*_output.mp4
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
