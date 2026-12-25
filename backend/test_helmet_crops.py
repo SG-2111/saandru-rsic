@@ -5,13 +5,20 @@ from app.services.helmet_detection_service import (
     HelmetDetectionService
 )
 
-IMAGE_PATH = "frame_to_select.jpg"
+from pathlib import Path
 
-frame = cv2.imread(IMAGE_PATH)
+BASE_DIR = Path(__file__).resolve().parent
 
-if frame is None:
-    raise FileNotFoundError(IMAGE_PATH)
+# Default test image
+IMAGE_PATH = BASE_DIR / "test_road.jpg"
 
+image = cv2.imread(str(IMAGE_PATH))
+
+if image is None:
+    raise FileNotFoundError(
+        f"Could not load image: {IMAGE_PATH}\n"
+        "Place your test image in the backend folder."
+    )
 print("Image dimensions:", frame.shape)
 
 detector = HelmetDetectionService()
