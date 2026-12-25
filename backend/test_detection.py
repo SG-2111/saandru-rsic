@@ -1,14 +1,21 @@
-
-import cv2
+from pathlib import Path
 from app.services.detection_service import DetectionService
 
-image_path = "test_road.jpg"
+import cv2
 
-frame = cv2.imread(image_path)
+BASE_DIR = Path(__file__).resolve().parent
 
-if frame is None:
-    raise FileNotFoundError("Could not load test_road.jpg")
+# Default test image
+IMAGE_PATH = BASE_DIR / "test_road.jpg"
 
+image = cv2.imread(str(IMAGE_PATH))
+
+if image is None:
+    raise FileNotFoundError(
+        f"Could not load image: {IMAGE_PATH}\n"
+        "Place your test image in the backend folder."
+    )
+    
 detector = DetectionService()
 
 detections = detector.detect_objects(
